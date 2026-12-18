@@ -37,8 +37,8 @@ namespace gca
 
         public void LeftClickBackground(IntPtr hWnd, int x, int y)
         {
-            x += Cst.LD_X_SHIFT;
-            y += Cst.LD_Y_SHIFT;
+            x -= ldRenderShiftX;
+            y -= ldRenderShiftY;
 
             IntPtr lParam = MakeLParam(x, y);
             WinAPI.SendMessage(hWnd, WinAPI.WM_LBUTTONDOWN, (IntPtr)1, lParam);
@@ -47,8 +47,8 @@ namespace gca
 
         public void RightClickBackground(IntPtr hWnd, int x, int y)
         {
-            x += Cst.LD_X_SHIFT;
-            y += Cst.LD_Y_SHIFT;
+            x -= ldRenderShiftX;
+            y -= ldRenderShiftY;
 
             IntPtr lParam = MakeLParam(x, y);
             WinAPI.SendMessage(hWnd, WinAPI.WM_RBUTTONDOWN, (IntPtr)2, lParam);
@@ -73,8 +73,8 @@ namespace gca
         /// <param name="delta"></param>
         public void WheelBackground(IntPtr hWnd, int x, int y, int delta)
         {
-            x += Cst.LD_X_SHIFT;
-            y += Cst.LD_Y_SHIFT;
+            x -= ldRenderShiftX;
+            y -= ldRenderShiftY;
 
             IntPtr lParam = MakeLParam(x, y);
             IntPtr wParam = MakeWParam(0, delta);
@@ -83,8 +83,8 @@ namespace gca
 
         public void MoveBackground(IntPtr hWnd, int x, int y)
         {
-            x += Cst.LD_X_SHIFT;
-            y += Cst.LD_Y_SHIFT;
+            x -= ldRenderShiftX;
+            y -= ldRenderShiftY;
 
             IntPtr lParam = MakeLParam(x, y);
             WinAPI.SendMessage(hWnd, WinAPI.WM_MOUSEMOVE, IntPtr.Zero, lParam);

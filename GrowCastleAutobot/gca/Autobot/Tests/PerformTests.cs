@@ -1,6 +1,8 @@
 ﻿using gca.Classes;
 using gca.Classes.Exceptions;
+using gca.Classes.SettingsScripts;
 using gca.Enums;
+using gca.Script;
 using gca.Script.Tests;
 using System.Windows;
 using System.Windows.Forms;
@@ -192,6 +194,19 @@ namespace gca
 
                     break;
                 case TestMode.ShowGameStatus:
+
+                    if (!WinAPI.GetWindowRect(hwnd, out WinAPI.RECT rect))
+                    {
+                        throw new Exception("Could not get window bounds");
+                    }
+                    if (!WinAPI.GetWindowRect(renderHwnd, out WinAPI.RECT renderRect))
+                    {
+                        throw new Exception("Could not get render bounds");
+                    }
+
+                    OnGameStatusLabelUpdate?.Invoke($"Window: {rect.Width}x{rect.Height}\nRender: {renderRect.Width}x{renderRect.Height} (+{renderRect.Left - rect.Left}, {renderRect.Top - rect.Top})");
+
+                    break;
 
                     OnGameStatusLabelUpdate?.Invoke(string.Empty);
                     List<string> status = new List<string>();

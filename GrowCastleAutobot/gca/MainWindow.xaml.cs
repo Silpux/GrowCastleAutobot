@@ -324,7 +324,10 @@ namespace gca
 
         private void ShowFailed(string message)
         {
-            WinAPI.ForceBringWindowToFront(this);
+            Dispatcher.Invoke(() =>
+            {
+                WinAPI.ForceBringWindowToFront(this);
+            });
             System.Windows.MessageBox.Show(message, "Error", MessageBoxButton.OKCancel, MessageBoxImage.Error);
         }
 
@@ -353,7 +356,10 @@ namespace gca
 
             hotkeyManager.OnHotkeyFailed += () =>
             {
-                WinAPI.ForceBringWindowToFront(this);
+                Dispatcher.Invoke(() =>
+                {
+                    WinAPI.ForceBringWindowToFront(this);
+                });
                 System.Windows.MessageBox.Show("Failed to register hotkey. Choose another, this may be in use already", "Error", MessageBoxButton.OKCancel, MessageBoxImage.Error);
             };
 
@@ -1665,26 +1671,29 @@ namespace gca
         private void SetPosButtonClick(object sender, RoutedEventArgs e)
         {
             IntPtr hwnd = WinAPI.FindWindow(null!, WindowName.Text);
+
             DisplayInfo displayInfo = displayInfos[DisplaysComboBox.SelectedIndex];
             int posx = displayInfo.X;
             int posy = displayInfo.Y;
             if (hwnd != IntPtr.Zero)
             {
-                SetPos(hwnd, posx, posy);
+                WinAPI.SetPos(hwnd, posx, posy, Cst.WINDOW_WIDTH, Cst.WINDOW_HEIGHT);
+
+                IntPtr renderHwnd = WinAPI.FindChildWindowByClass(hwnd, "RenderWindow");
+
+                if(renderHwnd != IntPtr.Zero && WinAPI.GetWindowRect(renderHwnd, out WinAPI.RECT renderRect))
+                {
+                    WinAPI.SetPos(renderHwnd, renderRect.Left, renderRect.Top, Cst.RENDER_WIDTH, Cst.RENDER_HEIGHT);
+                }
             }
             else
             {
-                WinAPI.ForceBringWindowToFront(this);
+                Dispatcher.Invoke(() =>
+                {
+                    WinAPI.ForceBringWindowToFront(this);
+                });
                 System.Windows.MessageBox.Show($"Can't find window: {WindowName.Text}", "Error", MessageBoxButton.OKCancel, MessageBoxImage.Error);
             }
-        }
-
-        private void SetPos(IntPtr hwnd, int posx, int posy)
-        {
-            Utils.SetDefaultWindowState(hwnd, posx, posy);
-            WinAPI.RestoreWindow(hwnd);
-            WinAPI.SetWindowPos(hwnd, hwnd, posx, posy, Cst.WINDOW_WIDTH + 1, Cst.WINDOW_HEIGHT + 1, WinAPI.SWP_NOZORDER);
-            Utils.SetDefaultWindowState(hwnd, posx, posy);
         }
 
     }

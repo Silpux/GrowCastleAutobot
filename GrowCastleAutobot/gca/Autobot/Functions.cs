@@ -22,8 +22,8 @@ namespace gca
         private bool freezeDetectionEnabled = true;
 
         public int CaptureFlags { get; set; }
-        private int screenShiftX = 0;
-        private int screenShiftY = 0;
+        private int ldRenderShiftX = 0;
+        private int ldRenderShiftY = 0;
 
         public void CheckForFreeze(Bitmap currentScreen, DateTime timestamp)
         {
@@ -73,7 +73,9 @@ namespace gca
 
         private void Getscreen(bool saveScreen = false)
         {
+#if false
             CheckWindowState();
+#endif
             if (backgroundMode)
             {
                 currentScreen = CaptureWindow(captureHwnd);
@@ -210,8 +212,14 @@ namespace gca
                 G();
             }
 
-            x += screenShiftX;
-            y += screenShiftY;
+            x -= Cst.RENDER_DEFAULT_SHIFT_X;
+            y -= Cst.RENDER_DEFAULT_SHIFT_Y;
+
+            if (!captureInnerWindow)
+            {
+                x += ldRenderShiftX;
+                y += ldRenderShiftY;
+            }
 
             if (x < 0 || y < 0)
             {

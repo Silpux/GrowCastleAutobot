@@ -98,9 +98,6 @@ namespace gca.Script
         public const int WAIT_FOR_NEXT_WAVE_TIMEOUT = 120_000;
         public const int WAIT_FOR_END_OF_WAVE_TIMEOUT = 120_000;
 
-        public const int LD_X_SHIFT = -3;
-        public const int LD_Y_SHIFT = -34;
-
         public static readonly Bounds ItemBounds = new(401, 75, 1192, 703);
         public static readonly Bounds GetButtonBounds = new(335, 188, 1140, 700);
         public static readonly Bounds CrystalPriceBounds = new(958, 586, 1126, 621);
@@ -216,8 +213,17 @@ namespace gca.Script
         public static readonly System.Drawing.Color GET_BUTTON_COLOR = System.Drawing.Color.FromArgb(239, 209, 104);
 
 
+        public const int RENDER_DEFAULT_SHIFT_X = 3;
+        public const int RENDER_DEFAULT_SHIFT_Y = 34;
+
         public const int WINDOW_WIDTH = 1520;
         public const int WINDOW_HEIGHT = 865;
+
+        public const int RENDER_WIDTH = 1475;
+        public const int RENDER_HEIGHT = 830;
+
+        public const int WINDOW_WIDTH_HIGH = 1520;
+        public const int WINDOW_HEIGHT_HIGH = 865;
 
         public static readonly SolidColorBrush ErrorBackgrounColor = new SolidColorBrush(System.Windows.Media.Color.FromRgb(255, 77, 77));
 

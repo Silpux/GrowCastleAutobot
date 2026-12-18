@@ -151,10 +151,10 @@ namespace gca
 
                     // captcha block coords whole window: 504, 204, 972, 672
 
-                    int captchaBlockX1 = 504 + screenShiftX;
-                    int captchaBlockY1 = 204 + screenShiftY;
-                    int captchaBlockX2 = 972 + screenShiftX;
-                    int captchaBlockY2 = 672 + screenShiftY;
+                    int captchaBlockX1 = 504 - Cst.RENDER_DEFAULT_SHIFT_X + (captureInnerWindow ? 0 : ldRenderShiftX);
+                    int captchaBlockY1 = 204 - Cst.RENDER_DEFAULT_SHIFT_Y + (captureInnerWindow ? 0 : ldRenderShiftY);
+                    int captchaBlockX2 = 972 - Cst.RENDER_DEFAULT_SHIFT_X + (captureInnerWindow ? 0 : ldRenderShiftX);
+                    int captchaBlockY2 = 672 - Cst.RENDER_DEFAULT_SHIFT_Y + (captureInnerWindow ? 0 : ldRenderShiftY);
 
                     while (screenCounter < SCREENS_COUNT - 1)
                     {

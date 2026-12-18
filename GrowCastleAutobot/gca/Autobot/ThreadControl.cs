@@ -236,14 +236,16 @@ namespace gca
                 GetRenderHwnd(hwnd);
                 Log.I($"LDPlayer appeared: HWND: {hwnd}, Render: {renderHwnd}");
 
-                if(hwnd != IntPtr.Zero && renderHwnd != IntPtr.Zero)
+                SetCaptureWindow();
+
+                if (hwnd != IntPtr.Zero && renderHwnd != IntPtr.Zero)
                 {
 
                     if(WaitUntil(() => WinAPI.IsWindowVisible(renderHwnd), delegate { }, 300_000, 1_000))
                     {
                         Log.I("LDPlayer loaded");
                         Wait(3_000);
-                        SetPos(hwnd);
+                        WinAPI.SetPos(hwnd, DisplayInfo.X, DisplayInfo.Y, Cst.WINDOW_WIDTH, Cst.WINDOW_HEIGHT);
                         Wait(3_000);
                         return true;
                     }
@@ -263,14 +265,6 @@ namespace gca
             }
             return false;
         }
-        private void SetPos(IntPtr hwnd)
-        {
-            Utils.SetDefaultWindowState(hwnd, DisplayInfo.X, DisplayInfo.Y);
-            WinAPI.RestoreWindow(hwnd);
-            WinAPI.SetWindowPos(hwnd, hwnd, 0, 0, Cst.WINDOW_WIDTH + 1, Cst.WINDOW_HEIGHT + 1, WinAPI.SWP_NOZORDER);
-            Utils.SetDefaultWindowState(hwnd, DisplayInfo.X, DisplayInfo.Y);
-        }
-
         public void LDConsoleCloseGC()
         {
             Log.I("Close GC");

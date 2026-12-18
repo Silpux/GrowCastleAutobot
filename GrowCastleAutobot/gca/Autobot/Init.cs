@@ -155,6 +155,8 @@ namespace gca
         private (int x, int y) openDungeonPressCoords;
         private (int x, int y) battleDungeonPressCoords;
 
+        private bool captureInnerWindow = false;
+
         private bool monitorFreezing;
 
         private bool randomizeClickSequence = false;
@@ -359,6 +361,20 @@ namespace gca
             return WndFind(windowName);
         }
 
+        public void SetCaptureWindow()
+        {
+            if (captureInnerWindow)
+            {
+                captureHwnd = renderHwnd;
+                CaptureFlags = 2;
+            }
+            else
+            {
+                captureHwnd = hwnd;
+                CaptureFlags = 0;
+            }
+        }
+
         private bool InitParameters(out string message)
         {
             ClickerSettings s = null!;
@@ -409,8 +425,21 @@ namespace gca
             {
                 (int x, int y, int width, int height) = GetWindowInfo(hwnd);
 
+                GetRenderHwnd(hwnd);
+
+                if (renderHwnd == IntPtr.Zero)
+                {
+                    message += "Couldn't find LDPlayer render window\n";
+                }
+
+                (int xRender, int yRender, int widthender, int heightender) = GetWindowInfo(renderHwnd);
+
+                ldRenderShiftX = xRender - x;
+                ldRenderShiftY = yRender - y;
+
                 backgroundMode = s.BackgroundMode;
 
+#if false
                 if (!backgroundMode)
                 {
                     if (x != DisplayInfo.X)
@@ -433,28 +462,9 @@ namespace gca
                         message += "Don't maximize LDPlayer and press \"Set pos\" button\n\n";
                     }
                 }
-
-                GetRenderHwnd(hwnd);
-
-                if(renderHwnd == IntPtr.Zero)
-                {
-                    message += "Couldn't find LDPlayer render window\n";
-                }
-
-                if (s.CaptureInnerWindow)
-                {
-                    captureHwnd = renderHwnd;
-                    CaptureFlags = 2;
-                    screenShiftX = Cst.LD_X_SHIFT;
-                    screenShiftY = Cst.LD_Y_SHIFT;
-                }
-                else
-                {
-                    captureHwnd = hwnd;
-                    CaptureFlags = 0;
-                    screenShiftX = 0;
-                    screenShiftY = 0;
-                }
+#endif
+                captureInnerWindow = s.CaptureInnerWindow && backgroundMode;
+                SetCaptureWindow();
 
                 WinAPI.GetWindowThreadProcessId(hwnd, out uint pid);
 

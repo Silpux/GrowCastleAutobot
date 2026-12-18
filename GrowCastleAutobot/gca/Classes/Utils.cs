@@ -10,10 +10,10 @@ namespace gca.Classes
     public static class Utils
     {
 
-        public static void SetDefaultWindowState(nint hWnd, int posx, int posy)
+        public static void SetDefaultWindowState(nint hWnd, int posx, int posy, int width, int height)
         {
             WinAPI.RestoreWindow(hWnd);
-            WinAPI.SetWindowPos(hWnd, hWnd, posx, posy, Cst.WINDOW_WIDTH, Cst.WINDOW_HEIGHT, WinAPI.SWP_NOZORDER);
+            WinAPI.SetWindowPos(hWnd, hWnd, posx, posy, width, height, WinAPI.SWP_NOZORDER);
         }
 
         public static bool? FolderExistsOneLevelAbove(string folderName)

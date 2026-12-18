@@ -225,6 +225,14 @@ namespace gca.Classes
         [DllImport("user32.dll")]
         public static extern bool IsWindowVisible(IntPtr hWnd);
 
+        public static void SetPos(IntPtr hwnd, int posx, int posy, int width, int height)
+        {
+            Utils.SetDefaultWindowState(hwnd, posx, posy, width, height);
+            WinAPI.RestoreWindow(hwnd);
+            WinAPI.SetWindowPos(hwnd, hwnd, posx, posy, width + 1, height + 1, WinAPI.SWP_NOZORDER);
+            Utils.SetDefaultWindowState(hwnd, posx, posy, width, height);
+        }
+
         public static IntPtr FindChildWindowByClass(IntPtr parent, string className)
         {
             IntPtr result = IntPtr.Zero;
