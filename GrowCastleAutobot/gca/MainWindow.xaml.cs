@@ -1677,13 +1677,23 @@ namespace gca
             int posy = displayInfo.Y;
             if (hwnd != IntPtr.Zero)
             {
-                WinAPI.SetPos(hwnd, posx, posy, Cst.WINDOW_WIDTH, Cst.WINDOW_HEIGHT);
-
                 IntPtr renderHwnd = WinAPI.FindChildWindowByClass(hwnd, "RenderWindow");
 
                 if(renderHwnd != IntPtr.Zero && WinAPI.GetWindowRect(renderHwnd, out WinAPI.RECT renderRect))
                 {
+                    if(renderRect.Top < 42)
+                    {
+                        WinAPI.SetPos(hwnd, posx, posy, Cst.WINDOW_WIDTH, Cst.WINDOW_HEIGHT);
+                    }
+                    else
+                    {
+                        WinAPI.SetPos(hwnd, posx, posy, Cst.WINDOW_WIDTH_HIGH, Cst.WINDOW_HEIGHT_HIGH);
+                    }
                     WinAPI.SetPos(renderHwnd, renderRect.Left, renderRect.Top, Cst.RENDER_WIDTH, Cst.RENDER_HEIGHT);
+                }
+                else
+                {
+                    WinAPI.SetPos(hwnd, posx, posy, Cst.WINDOW_WIDTH, Cst.WINDOW_HEIGHT);
                 }
             }
             else

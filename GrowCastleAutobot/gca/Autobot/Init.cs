@@ -22,6 +22,9 @@ namespace gca
         private bool captchaSaveFailedScreenshots = false;
         private bool screenshotCaptchaErrors = false;
 
+        private int requiredWidth = 0;
+        private int requiredHeight = 0;
+
         private int deckToPlay = 0;
 
         private bool dungeonFarm = false;
@@ -437,9 +440,11 @@ namespace gca
                 ldRenderShiftX = xRender - x;
                 ldRenderShiftY = yRender - y;
 
+                requiredWidth = ldRenderShiftY < 42 ? Cst.WINDOW_WIDTH : Cst.WINDOW_WIDTH_HIGH;
+                requiredHeight = ldRenderShiftY < 42 ? Cst.WINDOW_HEIGHT : Cst.WINDOW_HEIGHT_HIGH;
+
                 backgroundMode = s.BackgroundMode;
 
-#if false
                 if (!backgroundMode)
                 {
                     if (x != DisplayInfo.X)
@@ -453,16 +458,16 @@ namespace gca
                         message += $"Move window {Math.Abs(move)} pxls {(move > 0 ? "down" : "up")}\n\n";
                     }
                 }
-                if (Cst.WINDOW_WIDTH - width != 0)
+                if (requiredWidth - width != 0)
                 {
-                    int expand = Cst.WINDOW_WIDTH - width;
-                    message += $"Expand by {Cst.WINDOW_WIDTH - width}\n\n";
+                    int expand = requiredWidth - width;
+                    message += $"Expand by {requiredWidth - width}\n\n";
                     if(expand == -400 || expand == -1040 || expand == -2320 || expand == -6160 || expand == 154)
                     {
                         message += "Don't maximize LDPlayer and press \"Set pos\" button\n\n";
                     }
                 }
-#endif
+
                 captureInnerWindow = s.CaptureInnerWindow && backgroundMode;
                 SetCaptureWindow();
 

@@ -73,9 +73,7 @@ namespace gca
 
         private void Getscreen(bool saveScreen = false)
         {
-#if false
             CheckWindowState();
-#endif
             if (backgroundMode)
             {
                 currentScreen = CaptureWindow(captureHwnd);

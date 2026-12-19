@@ -245,7 +245,7 @@ namespace gca
                     {
                         Log.I("LDPlayer loaded");
                         Wait(3_000);
-                        WinAPI.SetPos(hwnd, DisplayInfo.X, DisplayInfo.Y, Cst.WINDOW_WIDTH, Cst.WINDOW_HEIGHT);
+                        WinAPI.SetPos(hwnd, DisplayInfo.X, DisplayInfo.Y, requiredWidth, requiredHeight);
                         Wait(3_000);
                         return true;
                     }
