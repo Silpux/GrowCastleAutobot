@@ -490,7 +490,7 @@ namespace gca
         {
             Dispatcher.Invoke(() =>
             {
-                if(time.Days > 0)
+                if (time.Days > 0)
                 {
                     TimeRunningLabel.Content = $"{time.Days}.{time.ToString(Cst.TIMESPAN_FORMAT)}";
                     return;
@@ -1103,7 +1103,7 @@ namespace gca
             s.BuildToPlayIndex = BuildToPlayComboBox.SelectedIndex;
 
             s.DisplayIndex = DisplaysComboBox.SelectedIndex;
-            if(s.DisplayIndex < 0)
+            if (s.DisplayIndex < 0)
             {
                 s.DisplayIndex = 0;
             }
@@ -1679,9 +1679,9 @@ namespace gca
             {
                 IntPtr renderHwnd = WinAPI.FindChildWindowByClass(hwnd, "RenderWindow");
 
-                if(renderHwnd != IntPtr.Zero && WinAPI.GetWindowRect(renderHwnd, out WinAPI.RECT renderRect))
+                if (renderHwnd != IntPtr.Zero && WinAPI.GetWindowRect(renderHwnd, out WinAPI.RECT renderRect))
                 {
-                    if(renderRect.Top < 42)
+                    if (renderRect.Top < 42)
                     {
                         WinAPI.SetPos(hwnd, posx, posy, Cst.WINDOW_WIDTH, Cst.WINDOW_HEIGHT);
                     }
@@ -1689,7 +1689,16 @@ namespace gca
                     {
                         WinAPI.SetPos(hwnd, posx, posy, Cst.WINDOW_WIDTH_HIGH, Cst.WINDOW_HEIGHT_HIGH);
                     }
-                    WinAPI.SetPos(renderHwnd, renderRect.Left, renderRect.Top, Cst.RENDER_WIDTH, Cst.RENDER_HEIGHT);
+
+                    if (WinAPI.GetWindowRect(renderHwnd, out WinAPI.RECT renderRectUpdated))
+                    {
+                        WinAPI.SetPos(renderHwnd, renderRectUpdated.Left, renderRectUpdated.Top, Cst.RENDER_WIDTH, Cst.RENDER_HEIGHT);
+                    }
+                    else
+                    {
+                        WinAPI.SetPos(renderHwnd, renderRect.Left, renderRect.Top, Cst.RENDER_WIDTH, Cst.RENDER_HEIGHT);
+                    }
+
                 }
                 else
                 {

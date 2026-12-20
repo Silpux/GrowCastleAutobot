@@ -468,6 +468,11 @@ namespace gca
                     }
                 }
 
+                if (message.Length == 0 && widthender != Cst.RENDER_WIDTH || heightender != Cst.RENDER_HEIGHT)
+                {
+                    message += $"Press Set pos again\n\n";
+                }
+
                 captureInnerWindow = s.CaptureInnerWindow && backgroundMode;
                 SetCaptureWindow();
 
