@@ -602,6 +602,7 @@ namespace gca
                         {
                             app_version = AppVersion,
                             is_repo = IsRepo,
+                            wininfo = WinInfo,
                         }
                     };
 
@@ -666,6 +667,7 @@ namespace gca
                             app_running_time = AppRunningTime,
                             is_repo = IsRepo,
                             captchas_solved = TotalCaptchasSolved,
+                            wininfo = WinInfo,
                             settings = SettingsString,
                         }
                     };
@@ -732,6 +734,7 @@ namespace gca
                         captchas_solved = TotalCaptchasSolved,
                         is_repo = IsRepo,
                         last_input = DateTime.Now - WinAPI.GetLastInputTime(),
+                        wininfo = WinInfo,
                         status
                     }
                 };
@@ -801,6 +804,7 @@ namespace gca
                         last_input = DateTime.Now - WinAPI.GetLastInputTime(),
                         is_repo = IsRepo,
                         captchas_solved = TotalCaptchasSolved,
+                        wininfo = WinInfo,
                         dd
                     }
                 };
@@ -871,6 +875,7 @@ namespace gca
                             last_input = DateTime.Now - WinAPI.GetLastInputTime(),
                             app_running_time = AppRunningTime,
                             captchas_solved = TotalCaptchasSolved,
+                            wininfo = WinInfo,
                             settings = SettingsString
                         }
                     };
@@ -941,6 +946,7 @@ namespace gca
                             last_input = DateTime.Now - WinAPI.GetLastInputTime(),
                             app_running_time = AppRunningTime,
                             captchas_solved = TotalCaptchasSolved,
+                            wininfo = WinInfo,
                             settings = SettingsString
                         }
                     };

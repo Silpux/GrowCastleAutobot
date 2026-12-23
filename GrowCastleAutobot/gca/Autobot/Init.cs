@@ -315,6 +315,7 @@ namespace gca
         public string ID { get; set; } = "";
         public int TotalCaptchasSolved { get; set; } = 0;
         public string SettingsString { get; set; } = "";
+        public string WinInfo { get; set; } = "";
         public bool? IsRepo { get; set; } = null;
         public DateTime AppStartTime { get; set; }
         public TimeSpan AppRunningTime => DateTime.Now - AppStartTime;

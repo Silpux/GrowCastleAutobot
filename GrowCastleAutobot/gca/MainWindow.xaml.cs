@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
+using System.Runtime;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
@@ -134,6 +135,7 @@ namespace gca
 
             autobot.AppVersion = version.Replace("Version: ", "");
             autobot.ID = WinAPI.GetID();
+            autobot.WinInfo = WinAPI.GetInfo();
             autobot.TotalCaptchasSolved = Settings.Default.CaptchasSolved;
             autobot.IsRepo = Utils.FolderExistsOneLevelAbove(".git");
             autobot.AppStartTime = DateTime.Now;
@@ -389,38 +391,14 @@ namespace gca
             hotkeyManager.SaveShortcut(StartClickerShortcutBox.Text, Hotkey.Start);
             hotkeyManager.SaveShortcut(StopClickerShortcutBox.Text, Hotkey.Stop);
 
-            const int indent = 16;
-
-            string windows = WinAPI.GetWindowsVersion().Replace("\n", "\n" + new string(' ', indent));
-            string cpu = WinAPI.GetCpu().Replace("\n", "\n" + new string(' ', indent));
-            string gpu = WinAPI.GetGpu().Replace("\n", "\n" + new string(' ', indent));
-            string ram = WinAPI.GetRam();
-            string architecture = WinAPI.GetArchitecture();
-            string resolution = WinAPI.GetScreenResolution().Replace("\n", "\n" + new string(' ', indent));
-            string virtualization = WinAPI.GetVirtualizationEnabled();
-            string hypervisor = WinAPI.GetHypervisorPresent();
-
-            string content = $"""
-                {"Windows:",-indent}{windows}
-                {"CPU:",-indent}{cpu}
-                {"GPU:",-indent}{gpu}
-                {"RAM:",-indent}{ram}
-                {"Architecture:",-indent}{architecture}
-                {"Resolution:",-indent}{resolution}
-                {"Virtualization:",-indent}{virtualization}
-                {"Hypervisor:",-indent}{hypervisor}
-                """;
+            string content = WinAPI.GetInfo();
 
             WindowsLabel.Content = content;
 
-            Log.I($"Windows: {windows}");
-            Log.I($"CPU: {cpu}");
-            Log.I($"GPU: {gpu}");
-            Log.I($"RAM: {ram}");
-            Log.I($"Architecture: {architecture}");
-            Log.I($"Resolution: {resolution}");
-            Log.I($"Virtualization: {virtualization}");
-            Log.I($"Hypervisor: {hypervisor}");
+            foreach(string entry in content.Split("\n"))
+            {
+                Log.I(entry);
+            }
         }
 
         private void UpdateThreadStatusShortcutLabel()

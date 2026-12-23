@@ -1,5 +1,6 @@
 ﻿using gca.Classes.SettingsScripts;
 using Microsoft.Win32;
+using System;
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -265,6 +266,32 @@ namespace gca.Classes
         public static bool WindowExists(IntPtr hwnd)
         {
             return hwnd != IntPtr.Zero && IsWindow(hwnd);
+        }
+
+        public static string GetInfo()
+        {
+
+            const int indent = 16;
+
+            string windows = WinAPI.GetWindowsVersion().Replace("\n", "\n" + new string(' ', indent)) + " " + GetID()[..8].ToLower();
+            string cpu = WinAPI.GetCpu().Replace("\n", "\n" + new string(' ', indent));
+            string gpu = WinAPI.GetGpu().Replace("\n", "\n" + new string(' ', indent));
+            string ram = WinAPI.GetRam();
+            string architecture = WinAPI.GetArchitecture();
+            string resolution = WinAPI.GetScreenResolution().Replace("\n", "\n" + new string(' ', indent));
+            string virtualization = WinAPI.GetVirtualizationEnabled();
+            string hypervisor = WinAPI.GetHypervisorPresent();
+
+            return $"""
+                {"Windows:",-indent}{windows}
+                {"CPU:",-indent}{cpu}
+                {"GPU:",-indent}{gpu}
+                {"RAM:",-indent}{ram}
+                {"Architecture:",-indent}{architecture}
+                {"Resolution:",-indent}{resolution}
+                {"Virtualization:",-indent}{virtualization}
+                {"Hypervisor:",-indent}{hypervisor}
+                """;
         }
 
         public static string GetWindowsVersion()
