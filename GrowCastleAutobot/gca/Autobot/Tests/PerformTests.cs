@@ -195,6 +195,55 @@ namespace gca
                     break;
                 case TestMode.ShowGameStatus:
 
+
+                    int currentX = 611;
+                    int currentY = 302;
+
+                    while(currentX < 750)
+                    {
+
+                        LC(currentX, currentY);
+                        Wait(200);
+                        G();
+                        if(!CheckSky(false))
+                        {
+                            Log.I($"X = {currentX}");
+                            break;
+                        }
+                        else if(currentX % 10 == 0)
+                        {
+                            Log.I($"X != {currentX}");
+                        }
+
+                        currentX++;
+                    }
+
+                    Wait(300);
+                    WaitUntilDeferred(() => CheckSky(), StepBack, 3000, 500);
+                    Wait(300);
+
+                    currentX = 718;
+                    currentY = 193;
+
+                    while (currentY < 300)
+                    {
+                        LC(currentX, currentY);
+                        Wait(200);
+                        G();
+                        if (!CheckSky(false))
+                        {
+                            Log.I($"Y = {currentY}");
+                            break;
+                        }
+                        else if (currentY % 10 == 0)
+                        {
+                            Log.I($"Y != {currentY}");
+                        }
+                        currentY++;
+                    }
+
+                    return;
+
                     OnGameStatusLabelUpdate?.Invoke(string.Empty);
                     List<string> status = new List<string>();
                     G();
